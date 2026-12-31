@@ -1,9 +1,44 @@
+<div align="center">
+
 # award-craft
 
-Claude Code plugin that builds and elevates Awwwards-level landing pages on a
-fixed stack: Next.js + Tailwind + GSAP + Lenis, optional React Three Fiber.
-It writes the page's story as well as its code, and every run ends in a
-mandatory visual verify loop — no page ships on "the build succeeded" alone.
+**A Claude Code plugin that builds and elevates Awwwards-level landing pages, and refuses to call one done until it passes a visual verify loop.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Version](https://img.shields.io/badge/version-0.8.0-informational)
+![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
+![Skills](https://img.shields.io/badge/skills-6-blueviolet)
+
+Fixed target stack: **Next.js · Tailwind · GSAP · Lenis** · optional **React Three Fiber**
+
+[Requirements](#requirements) · [Install](#install) · [Commands](#commands) · [Workflow](#recommended-workflow) · [The flow](#the-flow) · [Doctrine](#doctrine-sources) · [Versioning](#versioning)
+
+</div>
+
+---
+
+award-craft writes the page's story as well as its code: a guided intake, a landing script, three rendered compositions of the first viewport, and a single design-plan gate where you approve what gets built. After that it builds from recipes, generates art-directed assets through Higgsfield, and every run ends in a mandatory visual verify loop: **no page ships on "the build succeeded" alone.**
+
+```mermaid
+flowchart LR
+    A["Preflight"] --> B["Intake<br/>script · brand · interview"]
+    B --> C["3 rendered comps"]
+    C --> G{{"Design-plan gate<br/>your one approval"}}
+    G --> D["Build<br/>recipes"]
+    D --> E["Assets<br/>Higgsfield MCP"]
+    E --> V["Verify loop<br/>screenshot · grade · fix"]
+    V -->|"fails a check"| V
+    V --> R["Report"]
+```
+
+| Skill | Role |
+|---|---|
+| [`craft`](skills/craft/SKILL.md) | Orchestrator: build a new landing end to end |
+| [`elevate`](skills/elevate/SKILL.md) | Orchestrator: gap-analyse and improve an existing Next.js landing |
+| [`direction`](skills/direction/SKILL.md) | Design plan: tokens, motion identity, art direction, wireframes, signature moment, comps |
+| [`build-recipes`](skills/build-recipes/SKILL.md) | Fixed-stack construction from the approved plan |
+| [`assets`](skills/assets/SKILL.md) | Generate, refine and integrate media via Higgsfield MCP |
+| [`verify`](skills/verify/SKILL.md) | Mandatory screenshot → critique → fix → re-shoot loop |
 
 ## Requirements
 
@@ -39,6 +74,7 @@ git clone https://github.com/alanvaa06/award-craft
 /plugin install award-craft@award-craft
 ```
 
+> [!WARNING]
 > **Testing unreleased changes:** installed plugins are served from
 > `~/.claude/plugins/cache/award-craft/award-craft/<version>/`, NOT from your
 > working tree. Editing a skill on a branch and then running
@@ -216,10 +252,35 @@ Semantic versioning — see [CHANGELOG.md](CHANGELOG.md).
 | v0.5 | Credit ceiling approved at the gate; cost preflight with hard stop |
 | v0.6 | Video tier menu priced at the gate; ceiling derived from picks |
 | v0.7 | Refine mode: regenerate assets from feedback, classified before spending |
+| v0.8 | Comp round: three rendered first-viewport compositions approved at the gate; `DESIGN.md` in the shared spec format for impeccable v4 interop; checks 24-25 |
 
 Scope and NO-goals: [v0.1 design](docs/superpowers/specs/2026-08-06-award-craft-design.md) ·
 [v0.2 taste-skill integration](docs/superpowers/specs/2026-08-06-taste-skill-integration.md).
 
+## Development
+
+[`validate.mjs`](validate.mjs) is a dependency-free structural acceptance test for the plugin (manifests, skills, references, templates). Exit 0 means all green:
+
+```bash
+node validate.mjs
+```
+
+```
+├── .claude-plugin/   # plugin.json, marketplace.json
+├── skills/           # craft, elevate, direction, build-recipes, assets, verify (+ references/)
+├── templates/        # DESIGN.md, PRODUCT.md and design-plan templates
+├── tests/            # golden-brief.md
+└── docs/superpowers/ # design specs and plans
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+Built by **Alan Vazquez, CFA** · [@alanvaa06](https://github.com/alanvaa06)
+
+</div>
